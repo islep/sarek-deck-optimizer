@@ -1,0 +1,168 @@
+# Candidate creatures for Sarek, Federation Ambassador (G/W/U).
+# One card name per line.
+#   !Name        force the card into the deck
+#   -Name        ban the card
+#   Name | 1.5   optional quality score (default 1.0), used when quality_weight > 0
+# Optional type settings, also after "|" (several allowed: Name | 1.5 | +Rogue):
+#   | +Rogue Wizard   extra types the card has, on top of printed + detected ones
+#   | =Elf Cleric     the card's own types exactly (replaces printed + detected; "| =" alone = none)
+#   | tokens Insect   creature types of the tokens it makes (replaces detected; "| tokens none" = ignore)
+#   | maybe Zombie    types of tokens it only makes under some condition: counted as half
+#                     (conditional_token_chance in config.yaml). "tokens" or "maybe" replaces all detected tokens.
+#   | steals          takes a creature: assume it always adds 1 unknown type you don't have yet
+#                     ("| steals 2" = 2 types). Counted on top of the card's own types.
+#   Use commas when a type has a space: | +Time Lord, Human
+# "is also a ..." text and token types are detected from Scryfall automatically
+# (see auto_types in config.yaml); each run prints what was detected.
+# Lines starting with # are comments. Sarek himself is the commander: don't list him.
+
+# --- Green ---
+Delighted Halfling
+Birds of Paradise
+Llanowar Elves
+Elvish Mystic
+Sakura-Tribe Elder
+Evolution Witness
+Pet Avengers
+Diligent Zookeeper
+Gamma Grotesque
+Sowing Mycospawn | +Eldrazi Fungus Plant
+Elder Gargaroth
+The Earth King
+Twitching Doll
+Michelangelo, Weirdness to 11
+Avacyn's Pilgrim
+Tajuru Paragon
+Seton's Scout
+Mikey & Mona, Mutant Sitters
+Sandman, Shifting Scoundrel
+Vizier of the Menagerie
+Spinner of Souls
+Sakura-Tribe Scout | 1.2
+Vorinclex
+Beastcaller Savant
+Rok-Tahk, Budding Scientist
+Yisan, the Wanderer Bard
+!Tangled Florahedron
+Fanatic of Rhonas
+Sauron, Dino Devotee
+Captain Jonathan Archer
+Leafkin Druid
+Wall of Roots
+Ouroboroid
+Noble Hierarch
+Tender Wildguide
+Scrapshooter | 1.1
+Beorn the Fierce
+Werebear
+Three Tree Rootweaver
+Armored Scrapgorger
+Great Forest Druid
+Frog Butler
+Nest Invader
+Steward of Valeron
+Trailtracker Scout | 1.1
+
+
+
+# --- White ---
+Mother of Runes
+Stoneforge Mystic
+Blade Splicer
+Brimaz, King of Oreskos
+!Selfless Spirit
+Adeline, Resplendent Cathar
+Curious Farm Animals
+Splinter & Leo, Father & Son
+!The Duke, Rebel Sentry
+Metastatic Evangel
+Witch Enchanter
+Tataru Taru
+Bastion Protector
+Jacked Rabbit
+God-Eternal Oketra
+Spectacular Spider-Man
+Belladonna Took
+Bulwark Ox
+Skrelv, Defector Mite
+Angel of Invention
+Beza, the Bounding Spring | tokens none
+White Plume Adventurer
+Skyhunter Strike Force
+Toby, Beastie Befriender
+Auron, Venerated Guardian
+Ao, the Dawn Sky
+Honored Knight-Captain
+Momo, Friendly Flier
+Weathered Wayfarer
+Regal Bunnicorn
+Lita, Little Orphan Amphibian
+Giant Killer
+
+
+
+# --- Blue ---
+Brazen Borrower
+Vendilion Clique
+Master of Waves
+Faerie Mastermind
+Emrakul's Messenger
+Baxter, Fly in the Ointment
+Siren Stormtamer
+Aven Eternal
+Thrummingbird
+Danny Pink
+Herald of Secret Streams
+Formidable Speaker
+Whirler Rogue
+Shoreline Looter
+Leader, Super-Genius
+Chasm Skulker
+Amphin Mutineer | tokens none
+Kiora, the Rising Tide | tokens none
+Rhet-Tomb Mystic
+Benthic Biomancer
+Skatewing Spy
+Sower of Temptation | steals | 1.4
+Echo, Perceptive Prodigy
+Aboleth Spawn
+Tamiyo, Inquisitive Student
+
+
+
+
+# --- Multicolour ---
+Knight of Autumn
+Hydroid Krasis
+Morska, Undersea Sleuth
+Coiling Oracle
+Lonis, Cryptozoologist
+Unruly Krasis
+Conclave Mentor
+Ranger en-Vec
+Sharktocrab
+Malcator, Purity Overseer
+Kutzil, Malamet Exemplar
+King T'Challa
+Bonny Pall, Clearcutter
+Pippin, Guard of the Citadel | 1.3
+Spider-Woman, Stunning Savior
+Kellan, Inquisitive Prodigy
+Aang, at the Crossroads
+Brenard, Ginger Sculptor
+Tam, Mindful First-Year
+Chulane, Teller of Tales
+Shuri, Vibranium Technologist | tokens Robot Hero
+Hermitic Herbalist
+Peter Parker
+Linvala, Shield of Sea Gate
+
+
+# --- Colourless ---
+PuPu UFO
+Stonework Packbeast
+
+# --- Examples of things the optimizer will drop or ban ---
+-Tarmogoyf
+Swords to Plowshares
+Lightning Bolt

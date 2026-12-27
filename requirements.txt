@@ -1,0 +1,6 @@
+requests
+# PuLP 4.x ships CBC separately in the [cbc] extra; PuLP 2.x bundles it.
+pulp[cbc]
+pyyaml
+numpy
+pytest

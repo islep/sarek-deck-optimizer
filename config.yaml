@@ -1,0 +1,80 @@
+# Sarek, Federation Ambassador creature optimizer settings.
+
+# Number of creature slots (Sarek himself is not one of them).
+# Either a single number (30), a range to sweep ("25-35"), a list ([28, 30, 32])
+# or {min: 25, max: 35, step: 5}.
+slots: {min: 37, max: 37, step: 2}
+
+# Mana-curve limits per mana-value bucket: [min, max]; null = no limit.
+# Bucket 1 also holds 0-drops; bucket 6 is 6 and up. Unlisted buckets are unlimited.
+# These must be satisfiable for every N in the sweep.
+curve:
+  1: [4, 6]
+  2: [13, 14]
+  3: [8, 9]
+  4: [3, 6]
+  5: [1, 4]
+  6: [1, 2]
+
+# Minimum number of ramp creatures: mana value 2 or less with a "{T}: Add ..." mana
+# ability (Llanowar Elves) or that put lands from your hand onto the battlefield
+# (Sakura-Tribe Scout). Detected from Scryfall's rules text;
+# each run prints which candidates qualify. They also count towards the curve
+# limits above, so the two must be satisfiable together. 0 = no minimum.
+min_ramp_creatures: 6
+
+# Spells with {X} in their mana cost can fill any curve bucket from their mana
+# value at X = min_x upwards: Hydroid Krasis ({X}{G}{U}) with min_x 2 fits 4, 5 or 6+.
+# The optimizer picks whichever bucket helps most. null = count X as 0.
+x_spells:
+  min_x: 2
+
+# Relative weight of each board size m (other creatures on your side when
+# Sarek's trigger resolves). Normalised to sum to 1.
+board_weights:
+  2: 0.5
+  3: 1.0
+  4: 1.5
+  5: 2.0
+  6: 2.0
+  7: 1.5
+  8: 1.0
+
+# Monte Carlo trials per board size during local search (common random numbers),
+# and for the final re-check of the result on fresh samples.
+trials: 3000
+final_trials: 100000
+
+# Extra value of reaching 15+ types (two +1/+1 counters on every creature),
+# in units of "cards drawn".
+bonus_weight: 1.0
+
+# λ: weight of each card's quality score (from candidates.txt). 0 = types only.
+# In the ILP one unit of quality is worth λ expected types; local search uses
+# λ/5 per unit of quality, since Sarek pays one card per 5 types.
+quality_weight: 0.2
+
+local_search:
+  iterations: 2500
+  t_start: 0.02     # initial annealing temperature (in score units)
+  t_end: 0.0005     # final temperature
+
+# Creature types beyond the printed type line, read from Scryfall.
+# Override either one per card in candidates.txt ("| +Type", "| =Type", "| tokens Type",
+# "| maybe Type").
+auto_types:
+  also_types: true    # "Tajuru Paragon is also a Cleric, Rogue, Warrior, and Wizard."
+  token_types: true   # creature types of tokens the card makes (counted as if on board with it)
+  # Tokens made only under some condition (attacking, dying, kicker, "if ...") rather than
+  # simply on entering count as being there this often. 0 = ignore them, 1 = always there.
+  conditional_token_chance: 0.5
+
+seed: 1701
+
+# Seconds; null = solve to proven optimality.
+ilp_time_limit: null
+
+cache: cache/cards.json
+output: output/deck.txt
+# Plain "1 Card Name" list to paste into Moxfield (null = don't write it).
+moxfield_output: output/moxfield.txt
