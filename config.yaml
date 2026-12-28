@@ -9,12 +9,12 @@ slots: {min: 37, max: 37, step: 2}
 # Bucket 1 also holds 0-drops; bucket 6 is 6 and up. Unlisted buckets are unlimited.
 # These must be satisfiable for every N in the sweep.
 curve:
-  1: [4, 6]
+  1: [4, 7]
   2: [13, 14]
   3: [8, 9]
-  4: [3, 6]
-  5: [1, 4]
-  6: [1, 2]
+  4: [3, 7]
+  5: [0, 4]
+  6: [0, 2]
 
 # Minimum number of ramp creatures: mana value 2 or less with a "{T}: Add ..." mana
 # ability (Llanowar Elves) or that put lands from your hand onto the battlefield
@@ -52,7 +52,7 @@ bonus_weight: 1.0
 # λ: weight of each card's quality score (from candidates.txt). 0 = types only.
 # In the ILP one unit of quality is worth λ expected types; local search uses
 # λ/5 per unit of quality, since Sarek pays one card per 5 types.
-quality_weight: 0.2
+quality_weight: 0.3
 
 local_search:
   iterations: 2500

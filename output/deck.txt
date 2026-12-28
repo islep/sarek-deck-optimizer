@@ -15,13 +15,13 @@ Mana value 2  (13)
   Nest Invader                            2  Eldrazi Drone  tokens: Eldrazi Spawn
   Peter Parker // Amazing Spider-Man      2  Human Scientist Hero  tokens: Spider
   Pippin, Guard of the Citadel            2  Halfling Soldier  q=1.3
-  PuPu UFO                                2  Construct Alien
   Selfless Spirit                         2  Spirit Cleric
   Seton's Scout                           2  Centaur Druid Scout Archer
   Steward of Valeron                      2  Human Druid Knight
   Stonework Packbeast                     2  Beast  +Cleric Rogue Warrior Wizard
   Tajuru Paragon                          2  Elf  +Cleric Rogue Warrior Wizard
   Tangled Florahedron // Tangled Vale     2  Elemental
+  Trailtracker Scout                      2  Raccoon Scout  q=1.2
 
 Mana value 3  (9)
   Aven Eternal                            3  Zombie Bird Warrior  tokens: Zombie Army
@@ -39,7 +39,7 @@ Mana value 4  (6)
   Sharktocrab                             4  Shark Octopus Crab
   Sower of Temptation                     4  Faerie Wizard  steals: +1 unknown  q=1.4
   Sowing Mycospawn                        4  Eldrazi Fungus  +Plant
-  The Earth King                          4  Human Noble Ally  tokens: Bear
+  The Earth King                          4  Human Noble Ally  tokens: Bear  q=1.1
   Whirler Rogue                           4  Human Rogue Artificer  tokens: Thopter
 
 Mana value 5  (2)
@@ -50,34 +50,34 @@ Mana value 6+  (2)
   Bonny Pall, Clearcutter                 6  Giant Scout  tokens: Ox
   Rok-Tahk, Budding Scientist             6  Brikar Scientist  tokens: Ooze Slug
 
-Curve:  0-1: 5 [4..6]   2: 13 [13..14]   3: 9 [8..9]   4: 6 [3..6]   5: 2 [1..4]   6+: 2 [1..2]
-Ramp creatures: 6 [min 6]  (Sakura-Tribe Scout; Beastcaller Savant; Fanatic of Rhonas; PuPu UFO; Steward of Valeron; Tangled Florahedron // Tangled Vale)
+Curve:  0-1: 5 [4..7]   2: 13 [13..14]   3: 9 [8..9]   4: 6 [3..7]   5: 2 [0..4]   6+: 2 [0..2]
+Ramp creatures: 6 [min 6]  (Sakura-Tribe Scout; Beastcaller Savant; Fanatic of Rhonas; Steward of Valeron; Tangled Florahedron // Tangled Vale; Trailtracker Scout)
 
-Creature types in deck (77 distinct, plus Sarek's):
-  Human 8   Wizard 5   Ally 4   Rogue 4   Artificer 3   Bird 3
-  Cleric 3   Druid 3   Eldrazi 3   Hero 3   Scout 3   Warrior 3
+Creature types in deck (76 distinct, plus Sarek's):
+  Human 8   Wizard 5   Ally 4   Rogue 4   Scout 4   Artificer 3
+  Bird 3   Cleric 3   Druid 3   Eldrazi 3   Hero 3   Warrior 3
   Archer 2   Beast 2   Elf 2   Faerie 2   Golem 2   Mutant 2
   Ninja 2   Ox 2   Phyrexian 2   Scientist 2   Shaman 2   Snake 2
-  Soldier 2   Turtle 2   Villain 2   Spawn 1.5   Zombie 1.5   Alien 1
-  Army 1   Bat 1   Bear 1   Boar 1   Brikar 1   Cat 1
-  Centaur 1   Construct 1   Crab 1   Detective 1   Dinosaur 1   Dog 1
-  Dragon 1   Drone 1   Elemental 1   Elephant 1   Elk 1   Fish 1
-  Frog 1   Fungus 1   Gamma 1   Giant 1   Halfling 1   Horror 1
-  Hydra 1   Jellyfish 1   Knight 1   Lemur 1   Lizard 1   Noble 1
-  Octopus 1   Ooze 1   Pirate 1   Plant 1   Ranger 1   Rat 1
-  Rebel 1   Robot 1   Shark 1   Siren 1   Slug 1   Spider 1
-  Spirit 1   Thopter 1   Unknown#1 (Sower of Temptation) 1   Vampire 1   Vedalken 1
+  Soldier 2   Turtle 2   Villain 2   Spawn 1.5   Zombie 1.5   Army 1
+  Bat 1   Bear 1   Boar 1   Brikar 1   Cat 1   Centaur 1
+  Crab 1   Detective 1   Dinosaur 1   Dog 1   Dragon 1   Drone 1
+  Elemental 1   Elephant 1   Elk 1   Fish 1   Frog 1   Fungus 1
+  Gamma 1   Giant 1   Halfling 1   Horror 1   Hydra 1   Jellyfish 1
+  Knight 1   Lemur 1   Lizard 1   Noble 1   Octopus 1   Ooze 1
+  Pirate 1   Plant 1   Raccoon 1   Ranger 1   Rat 1   Rebel 1
+  Robot 1   Shark 1   Siren 1   Slug 1   Spider 1   Spirit 1
+  Thopter 1   Unknown#1 (Sower of Temptation) 1   Vampire 1   Vedalken 1
 
-ILP objective (weighted E[non-Sarek types] + quality term): 24.1232
-Weighted E[distinct types] incl. Sarek (ILP deck): 18.5432
-Local search: 210 accepted moves, 2 improvements, CRN score 5.5917 -> 5.5927
-Final sarek_score (100,000 fresh trials): 4.0785   [chosen: ilp; ILP deck scored 4.0785]
+ILP objective (weighted E[non-Sarek types] + quality term): 27.9522
+Weighted E[distinct types] incl. Sarek (ILP deck): 18.4922
+Local search: 247 accepted moves, 0 improvements, CRN score 6.3423 -> 6.3423
+Final sarek_score (100,000 fresh trials): 4.0659   [chosen: ilp; ILP deck scored 4.0659]
 
    m  weight  E[types]    P>=5   P>=10   P>=15   P>=20  E[value]
-   2   0.053      8.68   1.000   0.228   0.000   0.000     1.228
-   3   0.105     11.83   1.000   0.947   0.043   0.000     2.032
-   4   0.158     14.85   1.000   1.000   0.573   0.004     3.149
-   5   0.211     17.78   1.000   1.000   0.968   0.176     4.112
-   6   0.211     20.61   1.000   1.000   1.000   0.704     4.733
-   7   0.158     23.33   1.000   1.000   1.000   0.969     5.257
-   8   0.105     25.98   1.000   1.000   1.000   0.999     5.800
+   2   0.053      8.68   1.000   0.229   0.000   0.000     1.229
+   3   0.105     11.82   1.000   0.943   0.042   0.000     2.027
+   4   0.158     14.83   1.000   1.000   0.566   0.005     3.137
+   5   0.211     17.75   1.000   1.000   0.963   0.176     4.102
+   6   0.211     20.54   1.000   1.000   0.999   0.687     4.714
+   7   0.158     23.26   1.000   1.000   1.000   0.963     5.245
+   8   0.105     25.88   1.000   1.000   1.000   0.999     5.779

@@ -15,7 +15,6 @@
 1 Pet Avengers
 1 Peter Parker // Amazing Spider-Man
 1 Pippin, Guard of the Citadel
-1 PuPu UFO
 1 Ranger en-Vec
 1 Rok-Tahk, Budding Scientist
 1 Sakura-Tribe Scout
@@ -34,4 +33,5 @@
 1 Tangled Florahedron // Tangled Vale
 1 The Duke, Rebel Sentry
 1 The Earth King
+1 Trailtracker Scout
 1 Whirler Rogue

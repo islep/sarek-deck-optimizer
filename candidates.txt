@@ -22,13 +22,13 @@ Birds of Paradise
 Llanowar Elves
 Elvish Mystic
 Sakura-Tribe Elder
-Evolution Witness
+Evolution Witness | 1.1
 Pet Avengers
-Diligent Zookeeper
+Diligent Zookeeper | 1.1
 Gamma Grotesque
 Sowing Mycospawn | +Eldrazi Fungus Plant
 Elder Gargaroth
-The Earth King
+The Earth King | 1.1
 Twitching Doll
 Michelangelo, Weirdness to 11
 Avacyn's Pilgrim
@@ -75,14 +75,14 @@ Splinter & Leo, Father & Son
 !The Duke, Rebel Sentry
 Metastatic Evangel
 Witch Enchanter
-Tataru Taru
+Tataru Taru | 1.1
 Bastion Protector
 Jacked Rabbit
 God-Eternal Oketra
 Spectacular Spider-Man | 1.2
 Belladonna Took
 Bulwark Ox | 1.1
-Skrelv, Defector Mite
+Skrelv, Defector Mite | 1.2
 Angel of Invention
 Beza, the Bounding Spring | tokens none
 White Plume Adventurer
