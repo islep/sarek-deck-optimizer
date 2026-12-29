@@ -23,6 +23,11 @@ curve:
 # limits above, so the two must be satisfiable together. 0 = no minimum.
 min_ramp_creatures: 6
 
+# Preference for ramp creatures with 3 or more types besides Vulcan and Advisor. Played on
+# turn 2, one of these casts Sarek on turn 3 and gives him the 5 types to draw a card right
+# away. Measured in expected creature types, like quality_weight. 0 = no preference.
+fast_ramp_bonus: 0.2
+
 # Spells with {X} in their mana cost can fill any curve bucket from their mana
 # value at X = min_x upwards: Hydroid Krasis ({X}{G}{U}) with min_x 2 fits 4, 5 or 6+.
 # The optimizer picks whichever bucket helps most. null = count X as 0.

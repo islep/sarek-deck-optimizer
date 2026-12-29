@@ -208,6 +208,9 @@ def split_tokens(oracle_text: str, tokens: Iterable[dict]) -> tuple[list[dict], 
 # A ramp creature costs at most this much and either has a "{T}: Add ..." mana
 # ability or puts lands from your hand onto the battlefield.
 RAMP_MAX_MANA_VALUE = 2
+# Ramp on turn 2 casts Sarek on turn 3; with this many types besides his own, the pair
+# already makes the five types he needs to draw a card that turn.
+FAST_RAMP_TYPES = 5 - len(SAREK_TYPES)
 TAP_FOR_MANA_RE = re.compile(r"\{T\}[^:\n]*:[^\n]*\badd\b[^\n]*(?:\{[WUBRGC]\}|\bmana\b)", re.IGNORECASE)
 
 LAND_FROM_HAND_RE = re.compile(r"\bput\b[^.\n]*\blands?\b[^.\n]*\bfrom your hand\b[^.\n]*\bonto the battlefield\b",
@@ -329,6 +332,11 @@ class Card:
         if self.flex_from is None:
             return (mana_bucket(self.cmc),)
         return tuple(range(mana_bucket(self.flex_from), MAX_BUCKET + 1))
+
+    @property
+    def is_fast_ramp(self) -> bool:
+        """Ramp that gives Sarek five types on its own (conditional tokens don't count)."""
+        return self.is_ramp and len(self.types - SAREK_TYPES) >= FAST_RAMP_TYPES
 
     @property
     def contributes_nothing(self) -> bool:

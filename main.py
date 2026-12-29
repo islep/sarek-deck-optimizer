@@ -17,7 +17,7 @@ from pathlib import Path
 import yaml
 
 from fetch import creature_type_catalog, fetch_cards, normalise
-from model import (ALLOWED_COLORS, COMMANDER_NAME, SAREK_TYPES, Card, card_from_record,
+from model import (ALLOWED_COLORS, COMMANDER_NAME, FAST_RAMP_TYPES, SAREK_TYPES, Card, card_from_record,
                    every_type_status, is_creature_type_line)
 from optimize import InfeasibleError, SlotResult, optimise_slots
 from scoring import THRESHOLDS, type_counts
@@ -26,6 +26,7 @@ DEFAULTS = {
     "slots": 30,
     "curve": {},
     "min_ramp_creatures": 0,
+    "fast_ramp_bonus": 0.0,
     "board_weights": {2: 1, 3: 1, 4: 1, 5: 1, 6: 1, 7: 1, 8: 1},
     "trials": 4000,
     "final_trials": 100_000,
@@ -271,6 +272,9 @@ def format_result(res: SlotResult, cards: list[Card], cfg: dict, sweep: list[tup
     ramp = [c.name for c in deck if c.is_ramp]
     lines.append(f"Ramp creatures: {len(ramp)} [min {cfg.get('min_ramp_creatures') or 0}]"
                  + (f"  ({'; '.join(ramp)})" if ramp else ""))
+    fast = [c.name for c in deck if c.is_fast_ramp]
+    lines.append(f"  with {FAST_RAMP_TYPES}+ types for a turn-3 Sarek draw: {len(fast)}"
+                 + (f"  ({'; '.join(fast)})" if fast else ""))
     lines.append("")
 
     tc = type_counts(deck)
@@ -280,7 +284,7 @@ def format_result(res: SlotResult, cards: list[Card], cfg: dict, sweep: list[tup
         lines.append("  " + "   ".join(f"{t} {n:g}" for t, n in ordered[s:s + 6]))
     lines.append("")
 
-    lines.append(f"ILP objective (weighted E[non-Sarek types] + quality term): {res.ilp.objective:.4f}")
+    lines.append(f"ILP objective (weighted E[non-Sarek types] + quality and ramp bonuses): {res.ilp.objective:.4f}")
     lines.append(f"Weighted E[distinct types] incl. Sarek (ILP deck): {res.ilp.expected_types:.4f}")
     lines.append(f"Local search: {res.ls.accepted} accepted moves, {res.ls.improvements} improvements, "
                  f"CRN score {res.ls.start_score:.4f} -> {res.ls.score:.4f}")

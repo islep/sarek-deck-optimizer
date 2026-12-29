@@ -146,3 +146,22 @@ def test_conditional_type_is_worth_less_than_certain_but_more_than_none():
             Card("maybe", 2, ("Elf",), maybe_token_types=("Cat",)), Card("none", 2, ("Elf",))]
     values = [types_objective([pool[0], c], WEIGHTS) for c in pool[1:]]
     assert values == pytest.approx([3.0, 2.5, 2.0])
+
+
+def test_fast_ramp_bonus_prefers_three_type_ramp_in_both_stages():
+    # "fast" repeats types the deck already has, so only the bonus makes it better than "slow".
+    base = [Card("a", 2, ("Elf", "Druid", "Human")), Card("b", 2, ("Elf", "Druid", "Human"))]
+    pool = base + [Card("fast", 2, ("Elf", "Druid", "Human"), is_ramp=True),
+                   Card("slow", 2, ("Mole", "Druid"), is_ramp=True)]
+
+    def solve(bonus):
+        return solve_ilp(pool, 3, WEIGHTS, forced=[0, 1], min_ramp=1, fast_ramp_bonus=bonus)
+
+    plain, boosted = solve(0.0), solve(2.0)
+    assert plain.deck == [0, 1, 3] and boosted.deck == [0, 1, 2]
+    assert boosted.objective == pytest.approx(types_objective([pool[i] for i in boosted.deck], WEIGHTS) + 2.0)
+    for start in (plain.deck, boosted.deck):
+        for bonus, want in ((0.0, 3), (20.0, 2)):
+            ls = local_search(pool, start, WEIGHTS, trials=500, seed=1, iterations=200, forced=[0, 1],
+                              min_ramp=1, fast_ramp_bonus=bonus)
+            assert want in ls.deck or (bonus == 0.0 and ls.score == pytest.approx(ls.start_score))

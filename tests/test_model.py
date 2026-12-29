@@ -263,3 +263,16 @@ def test_maybe_types_exclude_types_the_card_always_has():
     assert card_from_record(rec, token_override=[]).maybe_types == frozenset()      # "| tokens none"
     manual = card_from_record(rec, token_override=["Cat"], maybe_override=["Ooze"])
     assert manual.types == {"Snake", "Druid", "Cat"} and manual.maybe_types == {"Ooze"}
+
+
+def test_fast_ramp_needs_three_types_besides_sareks():
+    def fast(types, ramp=True, **kw):
+        return Card("c", 2, types, is_ramp=ramp, **kw).is_fast_ramp
+
+    assert fast(("Bear", "Druid", "Human"))
+    assert fast(("Elf", "Druid"), token_types=("Cat",))
+    assert not fast(("Bear", "Druid", "Human"), ramp=False)
+    assert not fast(("Elf", "Druid"))
+    assert not fast(("Elf", "Druid", "Advisor"))                       # Sarek already is one
+    assert not fast(("Snake", "Druid"), maybe_token_types=("Zombie",))   # may not be there on turn 3
+    assert not fast(("Elf", "Druid", "Borg"))

@@ -54,6 +54,7 @@ Token types are normally detected from the card text. Tokens made just by the cr
 - `slots`: number of creatures, not counting Sarek
 - `curve`: minimum and maximum creatures at each mana value
 - `min_ramp_creatures`: minimum number of creatures with mana value 2 or less that tap for mana or put lands from your hand onto the battlefield
+- `fast_ramp_bonus`: preference for ramp creatures with three or more types, which let Sarek draw a card on turn 3
 - `board_weights`: how much each number of other creatures on your side matters
 - `quality_weight`: how much your quality scores count against creature types
 

@@ -1,7 +1,7 @@
 """Two-stage optimisation of Sarek's creature package.
 
 Stage 1 - exact ILP (PuLP + CBC) maximising the weighted expected number of
-distinct creature types (plus an optional quality term).
+distinct creature types (plus optional quality and fast-ramp terms).
 
     E[distinct types on an m-board] = sum_t P(type t present)
     P(t present | n_t copies) = 1 - C(N - n_t, m) / C(N, m)
@@ -93,19 +93,25 @@ def marginal_gains(n: int, weights: Mapping[int, float]) -> list[float]:
     return gains
 
 
+def card_bonus(card: Card, quality_weight: float, fast_ramp_bonus: float) -> float:
+    """What a card is worth besides its types, in expected types: λ·quality + the fast-ramp bonus."""
+    return quality_weight * card.quality + (fast_ramp_bonus if card.is_fast_ramp else 0.0)
+
+
 def types_objective(deck: Sequence[Card], weights: Mapping[int, float],
-                    quality_weight: float = 0.0, always: Iterable[str] = SAREK_TYPES) -> float:
-    """The ILP's objective evaluated directly: weighted E[distinct non-Sarek types] + λ·Σquality."""
+                    quality_weight: float = 0.0, always: Iterable[str] = SAREK_TYPES,
+                    fast_ramp_bonus: float = 0.0) -> float:
+    """The ILP's objective evaluated directly: weighted E[distinct non-Sarek types] + Σ card_bonus."""
     always = tuple(always)
     w = normalised_weights(weights)
     exp_types = sum(wm * expected_distinct(deck, m, always) for m, wm in w.items()) - len(set(always))
-    return exp_types + quality_weight * sum(c.quality for c in deck)
+    return exp_types + sum(card_bonus(c, quality_weight, fast_ramp_bonus) for c in deck)
 
 
 @dataclass
 class ILPResult:
     deck: list[int]          # indices into the candidate list
-    objective: float         # ILP objective value (non-Sarek types + λ·quality)
+    objective: float         # ILP objective value (non-Sarek types + card bonuses)
     expected_types: float    # weighted E[distinct types] including Sarek's two
     status: str
     buckets: list[int]       # curve bucket each deck card fills, parallel to `deck`
@@ -115,7 +121,8 @@ def solve_ilp(cards: Sequence[Card], n: int, weights: Mapping[int, float],
               curve: Curve | None = None, forced: Iterable[int] = (),
               banned: Iterable[int] = (), quality_weight: float = 0.0,
               always: Iterable[str] = SAREK_TYPES,
-              time_limit: float | None = None, min_ramp: int = 0) -> ILPResult:
+              time_limit: float | None = None, min_ramp: int = 0,
+              fast_ramp_bonus: float = 0.0) -> ILPResult:
     """Choose exactly n cards, at least min_ramp of them ramp, maximising weighted expected distinct types."""
     always = frozenset(always)
     gains = marginal_gains(n, weights)
@@ -141,8 +148,8 @@ def solve_ilp(cards: Sequence[Card], n: int, weights: Mapping[int, float],
         objective += [gains[k - 1] * y for k, y in zip(ks, ys)]
         if ys:
             prob += pulp.lpSum(ys) <= pulp.lpSum(p * x[i] for i, p in idxs), f"type_{ti}"
-    if quality_weight:
-        objective += [quality_weight * c.quality * x[i] for i, c in enumerate(cards)]
+    if quality_weight or fast_ramp_bonus:
+        objective += [card_bonus(c, quality_weight, fast_ramp_bonus) * x[i] for i, c in enumerate(cards)]
     prob += pulp.lpSum(objective)
 
     prob += pulp.lpSum(x) == n, "slots"
@@ -175,7 +182,7 @@ def solve_ilp(cards: Sequence[Card], n: int, weights: Mapping[int, float],
     chosen = [cards[i] for i in deck]
     return ILPResult(
         deck=deck,
-        objective=types_objective(chosen, weights, quality_weight, always),
+        objective=types_objective(chosen, weights, quality_weight, always, fast_ramp_bonus),
         expected_types=types_objective(chosen, weights, 0.0, always) + len(always),
         status=status,
         buckets=[next(b for b, var in fills[i].items() if (var.value() or 0) > 0.5) for i in deck],
@@ -189,7 +196,7 @@ def solve_ilp(cards: Sequence[Card], n: int, weights: Mapping[int, float],
 @dataclass
 class LocalSearchResult:
     deck: list[int]
-    score: float           # CRN estimate of the objective (sarek_score + quality term)
+    score: float           # CRN estimate of the objective (sarek_score + card bonuses)
     start_score: float
     accepted: int
     improvements: int
@@ -201,25 +208,24 @@ def local_search(cards: Sequence[Card], start: Sequence[int], weights: Mapping[i
                  forced: Iterable[int] = (), banned: Iterable[int] = (),
                  quality_weight: float = 0.0,
                  buckets: Sequence[int] | None = None,
-                 min_ramp: int = 0) -> LocalSearchResult:
+                 min_ramp: int = 0, fast_ramp_bonus: float = 0.0) -> LocalSearchResult:
     """Simulated annealing over same-bucket swaps, starting from `start`.
 
     `buckets` is the curve bucket each start card fills (default: its lowest).
     A swap keeps the position's bucket, so it also describes the returned deck.
     Swaps that would leave fewer than `min_ramp` ramp creatures are not tried.
 
-    The quality term is quality_weight/5 per unit of quality: the ILP measures
-    value in types, Sarek pays one card per 5 types, so this keeps λ on the
-    same footing in both stages.
+    Card bonuses (quality, fast ramp) are divided by 5: the ILP measures value
+    in types, Sarek pays one card per 5 types, so this keeps them on the same
+    footing in both stages.
     """
     index = TypeIndex(cards)
     masks = index.masks(cards)
-    quality = np.array([c.quality for c in cards])
-    q_coef = quality_weight / 5.0
+    extra = np.array([card_bonus(c, quality_weight, fast_ramp_bonus) / 5.0 for c in cards])
     scorer = SarekScorer(len(start), weights, trials, seed, bonus)   # fixed boards = CRN
 
     def value(deck: list[int]) -> float:
-        return scorer.score(masks[deck]) + q_coef * float(quality[deck].sum())
+        return scorer.score(masks[deck]) + float(extra[deck].sum())
 
     rng = random.Random(seed)
     forced, banned = set(forced), set(banned)
@@ -249,7 +255,7 @@ def local_search(cards: Sequence[Card], start: Sequence[int], weights: Mapping[i
                    if j not in in_deck
                    and (cards[j].is_ramp or not need_ramp)
                    and (cards[j].types != cards[out].types or cards[j].maybe_types != cards[out].maybe_types
-                        or cards[j].quality != cards[out].quality)]
+                        or extra[j] != extra[out])]
         if not options:
             continue
         new = rng.choice(options)
@@ -283,7 +289,7 @@ class SlotResult:
     chosen_by: str                # "ilp" or "local search"
     final: ScoreResult            # large-sample sarek_score of `deck`
     final_ilp_score: float        # large-sample sarek_score of the ILP deck
-    final_objective: float        # final.score + quality term
+    final_objective: float        # final.score + card bonuses
     buckets: list[int]            # curve bucket each card of `deck` fills, parallel to it
 
 
@@ -294,23 +300,24 @@ def optimise_slots(cards: Sequence[Card], n: int, cfg: Mapping, forced: Iterable
     weights, bonus, lam = cfg["board_weights"], cfg["bonus_weight"], cfg["quality_weight"]
     ls_cfg = cfg["local_search"]
     min_ramp = cfg.get("min_ramp_creatures") or 0
+    fast_bonus = cfg.get("fast_ramp_bonus") or 0.0
 
     ilp = solve_ilp(cards, n, weights, cfg["curve"], forced, banned, lam,
-                    time_limit=cfg.get("ilp_time_limit"), min_ramp=min_ramp)
+                    time_limit=cfg.get("ilp_time_limit"), min_ramp=min_ramp, fast_ramp_bonus=fast_bonus)
     ls = local_search(cards, ilp.deck, weights, cfg["trials"], cfg["seed"] + n,
                       bonus, ls_cfg["iterations"], ls_cfg["t_start"], ls_cfg["t_end"],
-                      forced, banned, lam, buckets=ilp.buckets, min_ramp=min_ramp)
+                      forced, banned, lam, buckets=ilp.buckets, min_ramp=min_ramp,
+                      fast_ramp_bonus=fast_bonus)
 
     # Re-check on fresh boards (different seed, many more trials) so the
     # annealer can't win by overfitting its fixed sample.
     index = TypeIndex(cards)
     masks = index.masks(cards)
     final_scorer = SarekScorer(n, weights, cfg["final_trials"], cfg["seed"] + 10_000 + n, bonus)
-    q_coef = lam / 5.0
 
     def full(deck: list[int]) -> tuple[ScoreResult, float]:
         res = final_scorer.detailed(masks[deck])
-        return res, res.score + q_coef * sum(cards[i].quality for i in deck)
+        return res, res.score + sum(card_bonus(cards[i], lam, fast_bonus) for i in deck) / 5.0
 
     ilp_res, ilp_obj = full(ilp.deck)
     ls_res, ls_obj = full(ls.deck)
