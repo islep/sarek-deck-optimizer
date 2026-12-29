@@ -1,7 +1,6 @@
 1 Aven Eternal
 1 Beastcaller Savant
 1 Blade Splicer
-1 Bonny Pall, Clearcutter
 1 Curious Farm Animals
 1 Emrakul's Messenger
 1 Fanatic of Rhonas
@@ -18,6 +17,7 @@
 1 Ranger en-Vec
 1 Rok-Tahk, Budding Scientist
 1 Sakura-Tribe Scout
+1 Sandman, Shifting Scoundrel
 1 Sauron, Dino Devotee
 1 Selfless Spirit
 1 Seton's Scout

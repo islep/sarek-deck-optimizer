@@ -45,7 +45,7 @@ Rok-Tahk, Budding Scientist
 Yisan, the Wanderer Bard
 !Tangled Florahedron
 Fanatic of Rhonas
-Sauron, Dino Devotee
+Sauron, Dino Devotee | 0.9
 Captain Jonathan Archer
 Leafkin Druid
 Wall of Roots
@@ -82,7 +82,7 @@ God-Eternal Oketra
 Spectacular Spider-Man | 1.2
 Belladonna Took
 Bulwark Ox | 1.1
-Skrelv, Defector Mite | 1.2
+Skrelv, Defector Mite | 1.3
 Angel of Invention
 Beza, the Bounding Spring | tokens none
 White Plume Adventurer
